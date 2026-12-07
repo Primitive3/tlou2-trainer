@@ -2,3 +2,5 @@
 *.obj
 target/
 .vercel/
+
+.vercel

@@ -57,7 +57,7 @@ public/                sitio web (index.html + descargas/)
 ## Uso
 
 1. Abrí el juego (v1.6.10721.0105) y cargá una partida.
-2. Ejecut `TLOU2Trainer.exe` — se conecta solo y escanea las firmas.
+2. Ejecutá `TLOU2Trainer.exe` — se conecta solo y escanea las firmas.
 3. Activá los cheats con los interruptores. Si abriste el trainer antes que el juego, apretá **Adjuntar juego**.
 
 ## Licencia
