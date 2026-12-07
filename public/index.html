@@ -30,14 +30,11 @@ a{color:inherit;text-decoration:none}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:#2A2D31;border:2px solid var(--bg)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-
-/* textura: grano + vineta */
 .fx{position:fixed;inset:0;z-index:900;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
   radial-gradient(ellipse 130% 100% at 50% 0%,transparent 55%,rgba(0,0,0,.5) 100%);
   opacity:.55;mix-blend-mode:overlay}
 
-/* barra de estado */
 .statusbar{border-bottom:1px solid var(--line);background:var(--bg);font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
 .statusbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:7px;padding-bottom:7px}
 .statusbar .r{display:flex;gap:18px;align-items:center}
@@ -45,7 +42,6 @@ a{color:inherit;text-decoration:none}
 @keyframes pulse{50%{opacity:.45}}
 .statusbar .ok{color:var(--ok)}
 
-/* nav */
 nav{position:sticky;top:0;z-index:800;background:rgba(11,12,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:.08em}
@@ -56,8 +52,10 @@ nav .links a:hover{color:var(--text)}
 .nav-cta{border:1px solid var(--acc);color:var(--acc)!important;padding:7px 14px;transition:all .15s}
 .nav-cta:hover{background:var(--acc);color:#0B0C0D!important}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:88px 0 72px}
+.hero{position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('/img/ss9.jpg');background-size:cover;background-position:center;opacity:.18;z-index:0}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 0%,var(--bg) 90%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:88px 0 72px}
 .kicker{color:var(--acc);font-size:11px;letter-spacing:.22em;margin-bottom:18px}
 h1{font-family:var(--disp);font-weight:400;font-size:clamp(58px,8.5vw,104px);line-height:.92;text-transform:uppercase;letter-spacing:.01em}
 h1 .ol{color:transparent;-webkit-text-stroke:1.5px var(--text)}
@@ -75,21 +73,17 @@ h1 .ol{color:transparent;-webkit-text-stroke:1.5px var(--text)}
 .stat:last-child{border-right:0}
 .stat .k{font-size:9.5px;color:var(--muted);letter-spacing:.16em}
 .stat .v{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap}
-
-/* monitor con la captura */
 .monitor{position:relative;border:1px solid var(--line);background:var(--panel);padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
 .monitor .bar{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;letter-spacing:.14em;color:var(--muted);padding:2px 2px 9px}
 .monitor .bar .l{display:flex;align-items:center;gap:7px}
 .monitor img{display:block;width:100%;position:relative;z-index:1}
-.scan{position:absolute;inset:10px 10px auto;top:31px;bottom:10px;z-index:2;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.scan{position:absolute;inset:10px 10px auto;top:31px;bottom:10px;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
 .corner{position:absolute;width:16px;height:16px;z-index:3;border:2px solid var(--acc)}
 .corner.tl{top:-2px;left:-2px;border-right:0;border-bottom:0}
 .corner.tr{top:-2px;right:-2px;border-left:0;border-bottom:0}
 .corner.bl{bottom:-2px;left:-2px;border-right:0;border-top:0}
 .corner.br{bottom:-2px;right:-2px;border-left:0;border-top:0}
 
-/* ticker */
 .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);overflow:hidden;padding:9px 0}
 .ticker-inner{display:flex;width:max-content;animation:tick 46s linear infinite}
 .tg{display:flex;white-space:nowrap}
@@ -97,7 +91,6 @@ h1 .ol{color:transparent;-webkit-text-stroke:1.5px var(--text)}
 .tg b{color:var(--acc);font-weight:400}
 @keyframes tick{to{transform:translateX(-50%)}}
 
-/* secciones */
 section{padding:76px 0}
 .sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
 .sec-h .idx{color:var(--acc);font-size:11px;letter-spacing:.1em}
@@ -105,7 +98,6 @@ section{padding:76px 0}
 .sec-h .line{flex:1;height:1px;background:var(--line)}
 .sec-sub{color:var(--muted);font-size:12.5px;margin-bottom:34px;max-width:64ch}
 
-/* tabla de cheats */
 .tbl{border:1px solid var(--line);background:var(--panel)}
 .tbl-h,.row{display:grid;grid-template-columns:56px 250px 1fr 70px;align-items:center;gap:16px;padding:13px 18px}
 .tbl-h{font-size:9.5px;letter-spacing:.18em;color:var(--muted);border-bottom:1px solid var(--line)}
@@ -121,7 +113,6 @@ section{padding:76px 0}
 .row:hover .led{background:var(--ok);border-color:transparent;box-shadow:0 0 8px var(--ok)}
 .row:hover .st{color:var(--ok)}
 
-/* manual */
 .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .term{border:1px solid var(--line);background:var(--panel);padding:20px;transition:border-color .15s}
 .term:hover{border-color:#3A3E44}
@@ -134,7 +125,13 @@ section{padding:76px 0}
 .warn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:repeating-linear-gradient(-45deg,var(--acc) 0 8px,transparent 8px 16px)}
 .warn b{color:var(--acc)}
 
-/* descarga */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.gal-item{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--panel);border:1px solid var(--line)}
+.gal-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(.7) contrast(1.1);transition:all .3s}
+.gal-item:hover img{filter:grayscale(.2) contrast(1);transform:scale(1.05)}
+.gal-label{position:absolute;bottom:0;left:0;right:0;padding:8px 10px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);font-size:9.5px;letter-spacing:.12em;color:var(--muted);opacity:0;transition:opacity .2s}
+.gal-item:hover .gal-label{opacity:1;color:var(--text)}
+
 .dl{border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(212,85,46,.06))}
 .dl .wrap{padding-top:84px;padding-bottom:84px}
 .dl h2{font-family:var(--disp);font-weight:400;font-size:clamp(34px,5vw,56px);text-transform:uppercase;line-height:1;margin-bottom:14px}
@@ -153,15 +150,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .hero p{font-size:12.5px}
 }
 @media(max-width:920px){
-  .hero{grid-template-columns:1fr;gap:44px;padding:60px 0}
+  .hero .wrap{grid-template-columns:1fr;gap:44px;padding:60px 0}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2){border-right:0}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .terms{grid-template-columns:1fr}
   .tbl-h,.row{grid-template-columns:40px 1fr 70px}
   .row .ds{display:none}
   .statusbar .r .hide-s{display:none}
+  .gallery{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -193,30 +190,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   </div>
 </nav>
 
-<header class="wrap hero">
-  <div>
-    <div class="kicker">THE LAST OF US PART II · REMASTERED · V1.6.10721.0105</div>
-    <h1>TRAINER<br><span class="ol">DE MEMORIA</span></h1>
-    <p>Once mods parcheados directo en <b>tlou-ii.exe</b>. Sin Cheat Engine, sin instalador, sin dependencias — un solo binario de <b>287 KB</b> que restaura el juego entero al cerrarlo.</p>
-    <div class="cta-row">
-      <a class="btn btn-solid" href="/descargas/TLOU2Trainer.exe" download="TLOU2Trainer.exe">DESCARGAR .EXE ↓</a>
-      <a class="btn btn-ghost" href="https://github.com/Primitive3/tlou2-trainer" target="_blank" rel="noopener">CÓDIGO FUENTE ↗</a>
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div>
+      <div class="kicker">THE LAST OF US PART II · REMASTERED · V1.6.10721.0105</div>
+      <h1>TRAINER<br><span class="ol">DE MEMORIA</span></h1>
+      <p>Once mods parcheados directo en <b>tlou-ii.exe</b>. Sin Cheat Engine, sin instalador, sin dependencias — un solo binario de <b>287 KB</b> que restaura el juego entero al cerrarlo.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="/descargas/TLOU2Trainer.exe" download="TLOU2Trainer.exe">DESCARGAR .EXE ↓</a>
+        <a class="btn btn-ghost" href="https://github.com/Primitive3/tlou2-trainer" target="_blank" rel="noopener">CÓDIGO FUENTE ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">VER.JUEGO</div><div class="v">1.6.10721.0105</div></div>
+        <div class="stat"><div class="k">TAMAÑO</div><div class="v">287 KB</div></div>
+        <div class="stat"><div class="k">STACK</div><div class="v">RUST · WIN32</div></div>
+        <div class="stat"><div class="k">MODO</div><div class="v">SINGLEPLAYER</div></div>
+      </div>
     </div>
-    <div class="stats">
-      <div class="stat"><div class="k">VER.JUEGO</div><div class="v">1.6.10721.0105</div></div>
-      <div class="stat"><div class="k">TAMAÑO</div><div class="v">287 KB</div></div>
-      <div class="stat"><div class="k">STACK</div><div class="v">RUST · WIN32</div></div>
-      <div class="stat"><div class="k">MODO</div><div class="v">SINGLEPLAYER</div></div>
+    <div class="monitor">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="bar">
+        <span class="l"><span class="dot"></span>CAPTURA REAL — TLOU2TRAINER.EXE</span>
+        <span>16/16 FIRMAS</span>
+      </div>
+      <img src="/screenshot.png" alt="Interfaz del TLOU2 Trainer">
+      <div class="scan"></div>
     </div>
-  </div>
-  <div class="monitor">
-    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-    <div class="bar">
-      <span class="l"><span class="dot"></span>CAPTURA REAL — TLOU2TRAINER.EXE</span>
-      <span>16/16 FIRMAS</span>
-    </div>
-    <img src="/screenshot.png" alt="Interfaz del TLOU2 Trainer">
-    <div class="scan"></div>
   </div>
 </header>
 
@@ -245,9 +245,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-h"><span class="idx">// 02</span><h2>El juego</h2><div class="line"></div></div>
+    <p class="sec-sub">Capturas oficiales de The Last of Us Part II Remastered — Jackson, Wyoming. Post-pandemia, naturaleza retomando las ciudades.</p>
+    <div class="gallery">
+      <div class="gal-item"><img src="/img/ss9.jpg" alt="Incendio en campo" loading="lazy"><span class="gal-label">INCENDIO EN CAMPO</span></div>
+      <div class="gal-item"><img src="/img/ss10.jpg" alt="Jackson skyline" loading="lazy"><span class="gal-label">JACKSON · SKYLINE</span></div>
+      <div class="gal-item"><img src="/img/ss13.jpg" alt=" Ellie con hacha" loading="lazy"><span class="gal-label">ELLIE · CERCA</span></div>
+      <div class="gal-item"><img src="/img/ss7.jpg" alt="Combate con lanzallamas" loading="lazy"><span class="gal-label">COMBATE NOCTURNO</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="manual" style="background:var(--panel)">
   <div class="wrap">
-    <div class="sec-h"><span class="idx">// 02</span><h2>Manual de operación</h2><div class="line"></div></div>
+    <div class="sec-h"><span class="idx">// 03</span><h2>Manual de operación</h2><div class="line"></div></div>
     <p class="sec-sub">Tres pasos y a jugar. El trainer escanea las 16 firmas AOB en memoria al arrancar.</p>
     <div class="terms">
       <div class="term">
@@ -272,7 +285,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 <section id="descarga" class="dl">
   <div class="wrap">
-    <div class="sec-h" style="margin-bottom:20px"><span class="idx">// 03</span><h2>Despliegue</h2><div class="line"></div></div>
+    <div class="sec-h" style="margin-bottom:20px"><span class="idx">// 04</span><h2>Despliegue</h2><div class="line"></div></div>
     <h2>LISTO PARA<br><span>BAJARLE EL JUEGO</span></h2>
     <p>Sin registro, sin anuncios, sin instalador. Un .exe y listo.</p>
     <a class="btn btn-solid" style="font-size:15px;padding:16px 30px" href="/descargas/TLOU2Trainer.exe" download="TLOU2Trainer.exe">TLOU2TRAINER.EXE — 287 KB ↓</a>
@@ -288,11 +301,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </footer>
 
 <script>
-// ticker infinito con los 11 mods
 var mods=['SALUD INFINITA','ESTAMINA INFINITA','OXÍGENO INFINITO','MUNICIÓN SIN RECARGA','LANZALLAMAS SIN RECARGA','ITEMS/MUN/PUNTOS INF.','DURABILIDAD ARMA INF.','SIN SWAY DE ARMA','ARMAS PRECISAS','SIN RETROCESO','FUEGO RÁPIDO'];
 var g='';for(var i=0;i<mods.length;i++){g+='<span>'+mods[i]+' <b>//</b></span>';}
 document.getElementById('tick').innerHTML='<div class="tg">'+g+'</div><div class="tg">'+g+'</div>';
-// reloj de la barra de estado
 function ck(){var d=new Date(),p=function(n){return (n<10?'0':'')+n};document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
 ck();setInterval(ck,1000);
 </script>
