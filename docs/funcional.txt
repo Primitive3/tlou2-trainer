@@ -1,0 +1,599 @@
+
+######################################################################
+# "Activate - [v1.6.10721.0105] [Update 15.11.2025]"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(ReloadfilterID,tlou-ii-l.exe,66 44 39 B7 20 0B 00 00 0F * * * * * 44 38 B7 22 0B 00 00)
+alloc(newmem,$1000,ReloadfilterID)
+
+label(code)
+label(return)
+label(Reloadfilter)
+registersymbol(Reloadfilter)
+
+newmem:
+  mov [Reloadfilter],rdi
+
+code:
+  cmp [rdi+00000B20],r14w
+  jmp return
+
+Reloadfilter:
+  dd 0
+
+ReloadfilterID:
+  jmp newmem
+  nop 3
+return:
+registersymbol(ReloadfilterID)
+
+[DISABLE]
+
+ReloadfilterID:
+  db 66 44 39 B7 20 0B 00 00
+
+unregistersymbol(ReloadfilterID)
+unregistersymbol(Reloadfilter)
+dealloc(newmem)
+
+######################################################################
+# "Unlimited Health"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(HealthfilterID,tlou-ii-l.exe,C5 CA 2A 71 40 C5 F8 29 7C 24 30)
+alloc(newmem,$1000,HealthfilterID)
+
+aobscanmodule(Health,tlou-ii-l.exe,8B 59 40 FF 90 C8 00 00 00 8B F0 3B D8)
+alloc(newmem2,$1000,Health)
+
+aobscanmodule(Health2,tlou-ii-l.exe,89 4B 40 C5 F2 2A C8 C5 EA 5C C1 C5 CA 5F C0)
+alloc(newmem3,$1000,Health2)
+
+label(code)
+label(return)
+label(Healthfilter)
+registersymbol(Healthfilter)
+
+label(code2)
+label(return2)
+
+label(code3)
+label(return3)
+
+newmem:
+  mov [Healthfilter],rcx
+
+code:
+  vcvtsi2ss xmm6,xmm6,[rcx+40]
+  jmp return
+
+Healthfilter:
+  dd 0
+
+newmem2:
+  cmp [Healthfilter],rcx
+  jne code2
+  mov [rcx+40],000003E7
+
+code2:
+  mov ebx,[rcx+40]
+  call qword ptr [rax+000000C8]
+  jmp return2
+
+newmem3:
+  cmp [Healthfilter],rbx
+  jne code3
+  mov ecx,[rbx+40]
+
+code3:
+  mov [rbx+40],ecx
+  vcvtsi2ss xmm1,xmm1,eax
+  jmp return3
+
+HealthfilterID:
+  jmp newmem
+return:
+registersymbol(HealthfilterID)
+
+Health:
+  jmp newmem2
+  nop 4
+return2:
+registersymbol(Health)
+
+Health2:
+  jmp newmem3
+  nop 2
+return3:
+registersymbol(Health2)
+
+[DISABLE]
+
+HealthfilterID:
+  db C5 CA 2A 71 40
+
+unregistersymbol(HealthfilterID)
+unregistersymbol(Healthfilter)
+dealloc(newmem)
+
+Health:
+  db 8B 59 40 FF 90 C8 00 00 00
+
+unregistersymbol(Health)
+dealloc(newmem2)
+
+Health2:
+  db 89 4B 40 C5 F2 2A C8
+
+unregistersymbol(Health2)
+dealloc(newmem3)
+
+######################################################################
+# "Unlimited Stamina"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(Stamina,tlou-ii-l.exe,C5 FA 5C D1 C5 CA 5F DA C5 FA 11 9F E0 00 00 00)
+
+Stamina:
+  db F3 0F 10 D0
+
+registersymbol(Stamina)
+
+[DISABLE]
+
+Stamina:
+  db C5 FA 5C D1 C5 CA 5F DA
+
+unregistersymbol(Stamina)
+
+######################################################################
+# "Unlimited Oxygen"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(Oxygen,tlou-ii-l.exe,C5 FA 10 81 00 04 00 00 C3 CC CC CC CC CC CC CC C5 F8 10 81 D0 03 00 00)
+alloc(newmem,$1000,Oxygen)
+
+label(code)
+label(return)
+
+newmem:
+  mov [rcx+00000400],(float)3
+
+code:
+  vmovss xmm0,[rcx+00000400]
+  jmp return
+
+Oxygen:
+  jmp newmem
+  nop 3
+return:
+registersymbol(Oxygen)
+
+[DISABLE]
+
+Oxygen:
+  db C5 FA 10 81 00 04 00 00
+
+unregistersymbol(Oxygen)
+dealloc(newmem)
+
+######################################################################
+# "Unlimited No-Reload Ammo"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(Reload,tlou-ii-l.exe,83 E8 01 48 89 AC 24 C8 00 00 00 BD 00 00 00 00 66 0F 48 C5 66 89 83 20 0B 00 00 66 85 C0)
+
+Reload:
+  db 83 E8 00
+
+registersymbol(Reload)
+
+[DISABLE]
+
+Reload:
+  db 83 E8 01 48 89 AC 24 C8 00 00 00
+
+unregistersymbol(Reload)
+
+######################################################################
+# "No-Reload Flamethrower"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(Flamethrower,tlou-ii-l.exe,41 0F BF 9F 20 0B 00 00 48 8D 54 24 70 49 8B CF)
+alloc(newmem,$1000,Flamethrower)
+
+label(code)
+label(return)
+
+newmem:
+  cmp [Reloadfilter],r15
+  jne code
+  mov word ptr [r15+00000B20],00000064
+
+code:
+  movsx ebx,word ptr [r15+00000B20]
+  jmp return
+
+Flamethrower:
+  jmp newmem
+  nop 3
+return:
+registersymbol(Flamethrower)
+
+[DISABLE]
+
+Flamethrower:
+  db 41 0F BF 9F 20 0B 00 00
+
+unregistersymbol(Flamethrower)
+dealloc(newmem)
+
+######################################################################
+# "Unlimited Items, Ammo And Points"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(Items,tlou-ii-l.exe,89 46 10 45 84 C9 0F * * * * * 48 8B 47 10 48 85 C0)
+alloc(newmem,$1000,Items)
+
+label(code)
+label(return)
+
+newmem:
+  mov eax,[rsi+10]
+
+code:
+  mov [rsi+10],eax
+  test r9b,r9b
+  jmp return
+
+Items:
+  jmp newmem
+  nop
+return:
+registersymbol(Items)
+
+[DISABLE]
+
+Items:
+  db 89 46 10 45 84 C9
+
+unregistersymbol(Items)
+dealloc(newmem)
+
+######################################################################
+# "Unlimited Weapon Durability"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(DurabilityID,tlou-ii-l.exe,48 63 80 90 09 00 00 48 89 03 48 8B C3 48 83 C4 * 5B C3)
+alloc(newmem,$1000,DurabilityID)
+
+aobscanmodule(Durability2,tlou-ii-l.exe,89 81 90 09 00 00 48 8B 89 40 08 00 00 E8 * * * * 48 8B 98 A0 01 00 00 48 85 DB)
+alloc(newmem2,$1000,Durability2)
+
+label(code)
+label(return)
+label(Durability)
+registersymbol(Durability)
+
+label(code2)
+label(return2)
+
+newmem:
+  mov [Durability],rax
+  fld dword ptr [rax+00000994]
+  fstp dword ptr [rax+00000990]
+
+code:
+  movsxd  rax,dword ptr [rax+00000990]
+  jmp return
+
+Durability:
+  dd 0
+
+newmem2:
+  cmp [Durability],rcx
+  jne code2
+  mov eax,[rcx+00000990]
+
+code2:
+  mov [rcx+00000990],eax
+  jmp return2
+
+DurabilityID:
+  jmp newmem
+  nop 2
+return:
+registersymbol(DurabilityID)
+
+Durability2:
+  jmp newmem2
+  nop
+return2:
+registersymbol(Durability2)
+
+[DISABLE]
+
+DurabilityID:
+  db 48 63 80 90 09 00 00
+
+unregistersymbol(DurabilityID)
+unregistersymbol(Durability)
+dealloc(newmem)
+
+Durability2:
+  db 89 81 90 09 00 00
+
+unregistersymbol(Durability2)
+dealloc(newmem2)
+
+######################################################################
+# "No Weapon Sway"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(Swing,tlou-ii-l.exe,80 3D 08 06 90 03 00 0F * * * * * 83 3D FC 05 90 03 00)
+
+aobscanmodule(Swing2,tlou-ii-l.exe,80 3D 94 01 4C 03 00 75 * 83 3D 8C 01 4C 03)
+
+Swing:
+  db 80 3D 08 06 90 03 01
+
+registersymbol(Swing)
+
+Swing2:
+  db 80 3D 94 01 4C 03 01
+
+registersymbol(Swing2)
+
+[DISABLE]
+
+Swing:
+  db 80 3D 08 06 90 03 00
+
+unregistersymbol(Swing)
+
+Swing2:
+  db 80 3D 94 01 4C 03 00
+
+unregistersymbol(Swing2)
+
+######################################################################
+# "Accurate Weapons"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(AccuracyID,tlou-ii-l.exe,C5 FA 10 8F D8 00 00 00 C5 C8 57 F6 C5 F2 59 C6)
+alloc(newmem,$1000,AccuracyID)
+
+label(return)
+label(Accuracy)
+registersymbol(Accuracy)
+
+newmem:
+  vmovss xmm1,[rdi+000000D8]
+  movss xmm1,[Accuracy]
+  jmp return
+
+Accuracy:
+  dd (float)0
+
+AccuracyID:
+  jmp newmem
+  nop 3
+return:
+registersymbol(AccuracyID)
+
+[DISABLE]
+
+AccuracyID:
+  db C5 FA 10 8F D8 00 00 00
+
+unregistersymbol(AccuracyID)
+unregistersymbol(Accuracy)
+dealloc(newmem)
+
+######################################################################
+# "No Weapon Recoil"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(Recoil,tlou-ii-l.exe,80 B8 80 00 00 00 00 0F 84 28 02 00 00 49 8B 06 49 8B CE FF 90 40 0D 00 00 48 8B C8)
+
+Recoil:
+  db 80 B8 80 00 00 00 01
+
+registersymbol(Recoil)
+
+[DISABLE]
+
+Recoil:
+  db 80 B8 80 00 00 00 00
+
+unregistersymbol(Recoil)
+
+######################################################################
+# "Rapid Fire Weapons"
+######################################################################
+//  ███╗   ███╗██╗   ██╗██╗      ██████╗
+//  ████╗ ████║██║   ██║██║     ██╔═████╗
+//  ██╔████╔██║██║   ██║██║     ██║██╔██║
+//  ██║╚██╔╝██║██║   ██║██║     ████╔╝██║
+//  ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝
+//  ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝
+//  🎯 Game    : tlou-ii-l.exe
+//  🧾 Version : 1.6.10721.0105
+//  📅 Date    : 15/11/2025
+//  🧠 Author  : mul0
+//  🌐 Site    : https://mul0.com/
+
+[ENABLE]
+
+aobscanmodule(RatefireID,tlou-ii-l.exe,C5 FA 10 83 B0 00 00 00 * * * * * * * * B0 00 00 00 C5 FA 10 8B 80 00 00 00)
+alloc(newmem,$1000,RatefireID)
+
+label(return)
+label(Ratefire)
+registersymbol(Ratefire)
+
+newmem:
+  vmovss xmm0,[rbx+000000B0]
+  movss xmm0,[Ratefire]
+  jmp return
+
+Ratefire:
+  dd (float)0
+
+RatefireID:
+  jmp newmem
+  nop 3
+return:
+registersymbol(RatefireID)
+
+[DISABLE]
+
+RatefireID:
+  db C5 FA 10 83 B0 00 00 00
+
+unregistersymbol(RatefireID)
+unregistersymbol(Ratefire)
+dealloc(newmem)
